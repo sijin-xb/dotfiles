@@ -17,7 +17,7 @@
 // 这些结构项仍沿用 rule.kdl 与 dms/layout.kdl 里的设定。
 
 layout {
-    gaps 10
+    gaps 3
 
     border {
         width 2
@@ -46,5 +46,5 @@ layout {
 // 2026-11-16：6 → 0，用户要求完全关闭窗口圆角。
 // 2026-11-20：0 → 12，改用 hdcy/arch_dotfiles 的取值。
 window-rule {
-    geometry-corner-radius 12
+    geometry-corner-radius 0
 }
