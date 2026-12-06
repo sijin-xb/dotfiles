@@ -3,6 +3,9 @@ set -gx PATH ~/.npm-global/bin $PATH
 # ⚠ 这里以前写死了 /home/xibie/.local/bin —— 换用户名/换机器就静默失效
 #   （PATH 里多一条不存在的路径，不报错但 ~/.local/bin 下的东西全找不到）。
 set -gx PATH ~/.local/bin $PATH
+# bun 全局安装的 CLI（omp / oh-my-pi 等）走这里，必须排在 ~/.local/bin 前面，
+# 否则会被旧的 ~/.local/bin/omp（mise stub，已改名 omp.mise-stub.bak）挡住。
+set -gx PATH ~/.bun/bin $PATH
 
 # ===================== Caelestia QML 插件 =====================
 # caelestia-dots/shell 仓库里只有 QML 源码，Caelestia 这个 Qt 插件要自己
@@ -74,3 +77,16 @@ abbr -a fastf fastfetch
 alias poweroff='systemctl poweroff'
 alias reboot='systemctl reboot'
 fish_add_path /opt/rocm/bin
+
+# WorkBuddy 本地网关 API Key（供 Codex 等工具使用；从 panel config.json 读取，不内联密钥本体）
+set -gx WORKBUDDY_API_KEY (jq -r .api_key ~/.local/share/workbuddy2api-panel/config.json 2>/dev/null)
+
+# >>> Claude Code Haha PATH >>>
+if not contains "$HOME/.local/bin" $PATH
+  set -gx PATH "$HOME/.local/bin" $PATH
+end
+# <<< Claude Code Haha PATH <<<
+
+# Claude Code / 命令行编辑器：VS Code（code --wait）
+set -gx EDITOR code-editor
+set -gx VISUAL code-editor

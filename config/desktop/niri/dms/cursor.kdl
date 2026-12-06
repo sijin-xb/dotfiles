@@ -4,6 +4,6 @@
 // ! PLACE YOUR CUSTOM CONFIGURATION ELSEWHERE !
 
 cursor {
-    xcursor-theme "Matugen-Cursors"
+    xcursor-theme "breeze_cursors"
     xcursor-size 24
 }

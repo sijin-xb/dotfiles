@@ -101,6 +101,8 @@ binds {
     Mod+Semicolon  hotkey-overlay-title="列宽-10% Narrower column" { set-column-width "-10%"; }
     Mod+Apostrophe hotkey-overlay-title="列宽+10% Wider column"    { set-column-width "+10%"; }
 
+    Mod+A hotkey-overlay-title="全部窗口不透明/恢复 Toggle all windows opaque" repeat=false { spawn "/home/xibie/.config/niri/scripts/niri-toggle-opacity" "toggle"; }
+
     Mod+Comma  hotkey-overlay-title="并入列 Consume into column"  { consume-window-into-column; }
     Mod+Period hotkey-overlay-title="移出列 Expel from column"    { expel-window-from-column; }
 

@@ -1,21 +1,21 @@
 layout{
     focus-ring{
-        active-color "#d2bcffcc"
+        active-color "#ffb59ecc"
         urgent-color "#ffb4ab"
 
         }
     border {
-        active-color "#d2bcff"
-        inactive-color "#948f99"
+        active-color "#ffb59e"
+        inactive-color "#af9b96"
         urgent-color "#ffb4ab"
     }
     tab-indicator {
-        active-color "#d2bcff"
-        inactive-color "#948f99"
+        active-color "#ffb59e"
+        inactive-color "#af9b96"
         urgent-color "#ffb4ab"
     }
     insert-hint {
-        color "#d2bcff80"
+        color "#ffb59e80"
     }
     shadow {
         color "#00000070"
@@ -23,14 +23,14 @@ layout{
 }
 recent-windows {
     highlight {
-        active-color "#423f46"
+        active-color "#493d3a"
         urgent-color "#ffb4ab"
     }
 }
 // 内置screencast portal选择器的配色（shorin-fork 独有，2026-09-26 换回后恢复）
 screen-cast-picker {
-    background-color "#26232a"
-    accent-color "#d2bcff"
-    text-color "#f9f2fc"
-    accent-text-color "#2b0068"
+    background-color "#2c221f"
+    accent-color "#ffb59e"
+    text-color "#fff2ee"
+    accent-text-color "#411002"
 }

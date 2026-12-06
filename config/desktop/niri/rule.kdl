@@ -1,15 +1,4 @@
-// Window rules let you adjust behavior for individual windows.
-// Find more information on the wiki:
-// https://yalter.github.io/niri/Configuration:-Window-Rules
 
-
-// 放进overview里的壁纸程序 —— 完全交给 DMS（不开 awww）：
-//   · dms:blurwallpaper：Blur Layer 启用时 DMS 额外渲染的模糊壁纸层
-//     （settings.json 里 blurEnabled = true），可以放进 backdrop 而不影响主壁纸
-//   · ^quickshell$ 留着作为兜底；DMS 的主壁纸（quickshell:background）有
-//     niri 默认 zoom 行为（DMS 单层壁纸放进 backdrop 会让 desktop 没壁纸，
-//     所以 ^quickshell$ 不 place-within-backdrop；上面 dms:blurwallpaper 才是
-//     真正的 backdrop 来源）
 layer-rule{
     match namespace="dms:blurwallpaper"
      place-within-backdrop true
@@ -18,80 +7,61 @@ layer-rule{
     match namespace="^quickshell$"
      place-within-backdrop true
 }
-// 已删（2026-09-23）：awww-daemonoverview / swww-daemonoverview 的 layer-rule。
-//   实测证据：把 awww 画的图换成纯绿后，总览 backdrop 的 5 个采样点颜色逐点
-//   相等 —— 它对 backdrop 从未有过贡献，规则是空转的。配套的 awww-daemon
-//   启动项也一起从 config.kdl 删了（详见那边的注释）。
-// mpvpaper 的视频壁纸放进 backdrop（2026-09-23 加）：
-//   目标效果是「桌面是视频，进总览也还是视频」。mpvpaper 用 -l background，
-//   与下面的 ^quickshell$ 同层，走同一条路。实测总览里能看到视频画面。
 layer-rule{
     match namespace="mpvpaper"
      place-within-backdrop true
 }
-// 全局窗口规则
+layer-rule{
+    match namespace="^wallpaper-engine-renderer$"
+     place-within-backdrop true
+}
+layer-rule{
+    match namespace="^we-layerd-input-proxy$"
+     place-within-backdrop false
+}
+layer-rule {
+    match namespace="quickshell:iiBackdrop"
+    place-within-backdrop true
+    opacity 1.0
+}
+layer-rule {
+    match namespace="quickshell:wBackdrop"
+    place-within-backdrop true
+    opacity 1.0
+}
+layer-rule {
+    match namespace="^quickshell:iris-"
+    background-effect {
+        xray false
+    }
+}
+layer-rule {
+    match namespace="^dms:bar$"
+    background-effect {
+        blur false
+    }
+}
 window-rule {
-    // 这一行规则可以让niri变成传统桌面那样的堆叠式桌面。
-    //open-floating true
-    // 全局透明度 —— 已移到 blur.kdl（本文件之后加载，会覆盖这里的值）。
-    // 想调透明度去 blur.kdl 改，不要在这里写，否则改了不生效。
-    // opacity 0.97
-    // 圆角
-    geometry-corner-radius 8
-    // 去掉超出圆角的窗口内容
+    geometry-corner-radius 0
     clip-to-geometry true
-    // 禁止边框画到背景里
     draw-border-with-background false
 
-    // ── 全局兜底：不许任何窗口「打开即铺满」（2026-09-28 加）──────────────────────
-    //
-    // 为什么放在这条通用规则里：niri 的窗口规则**按出现顺序处理，后出现的覆盖先出现的**
-    // （官方原文："put more generic rules first, then override them for specific windows
-    // later"）。通用规则放最前，个别确实需要铺满的应用在后面的规则里写 true 就能覆盖回来。
-    //
-    // 解决的是什么：Chrome / Chromium / Electron 系会记住自己的窗口状态，启动时向合成器
-    // 请求「最大化」，niri 会照办 —— 窗口变成 1920×1040（输出 1920×1080 减去 DMS 栏
-    // 40px，横向纵向都没有 gaps），观感就是「全屏但不是完整的全屏」。
-    // 单独给 Chrome 加规则只是打补丁，换个会记住最大化的应用又得再加一条，所以改全局兜底。
-    //
-    // 官方文档对 open-maximized-to-edges 的说明明确支持用 false 阻止：
-    //   "You can also set this to false to prevent a window from opening maximized to edges."
     open-maximized false
     open-maximized-to-edges false
 }
 
-// ── Chrome 族：不再需要单独规则 ───────────────────────────────────────────────
-// 2026-09-28：先按单个应用打了补丁（open-maximized false + open-maximized-to-edges
-// false + default-column-width），后判定那是治标 —— 换个会记住最大化的应用又得再加一条。
-// 已改为文件顶部那条通用 window-rule 里的全局兜底，本处规则删除。
-// 排查记录（几何值反推 niri 状态，1920×1080 / gaps 10 / DMS 栏 40px）：
-//   proportion 0.5                  → 945×1020   普通新窗口
-//   expand-column-to-available-width → 1900×1020
-//   maximize-column                 → 1900×1020
-//   maximize-window-to-edges        → 1920×1040  ← Chrome 就是这个
-//   fullscreen-window               → 1920×1080
-// 取消图片预览、视频播放器之类的透明度，并且以浮动模式打开
-// 注：opacity 已移到 blur.kdl（本文件之后加载，会覆盖这里的值），
-//     只在那边维护；这里保留 open-floating。
 window-rule {
     match title="图片查看器"
     match title="画中画"
     match title="图片和视频"
     match title="视频播放器"
     open-floating true
-    // opacity 1.0  → blur.kdl
 }
-// 取消特定软件的背景透明度（opacity 同样已移到 blur.kdl）
 window-rule {
     match app-id="celluloid"
     match app-id="virt-manager"
-    // opacity 1.0  → blur.kdl
 }
 
-// mpv：浮动 + 铺满可用区域。
-// 平铺模式下新窗口落在 50% 宽的列里，播放器被压成半屏；mpv 的 autofit-larger
-// 只是建议值，平铺时被合成器忽略。尺寸必须在这里定。
-// proportion 1.0 = 输出宽度减去 gaps 和 DMS 栏，不是全屏（全屏另有 open-fullscreen）。
 window-rule {
     match app-id="mpv"
     open-floating true
@@ -99,43 +69,27 @@ window-rule {
     default-window-height { proportion 1.0; }
 }
 
-// 已移除（2026-09-23）：给 niri-sidebar 用的浮动窗口最小尺寸规则
-//   window-rule { match is-floating=true; min-width 100; min-height 100 }
-// niri-sidebar 本身已不再启动，这条规则一并删掉。
-// 注意副作用：它同时也给「所有」浮动窗口兜了个 100x100 的下限，删掉之后
-// 若某个浮动小窗开得极小，把这条规则加回来即可。
-
-// 以浮动模式打开imv（一个轻量化图片预览程序）且不自动聚焦
 window-rule {
     match app-id="imv"
     open-floating true
     }
-// 图片查看器 loupe：与 mpv 一致的窗口逻辑（浮动打开 + 不透明）
 window-rule {
     match app-id="org.gnome.Loupe"
     open-floating true
-    // opacity 1.0  → blur.kdl
 }
-//shorinclip剪贴板TUI 
 window-rule{
 	match app-id="shorinclip"
 	match app-id="cliphist-tui"
 	default-column-width { fixed 625; }
     default-window-height { fixed 700; }
-    //min-height 800
 	open-floating true
 	default-floating-position x=0 y=18 relative-to="top"
 }
-// bilibili webapp 的窗口规则，以标签页模式打开
 window-rule{
 	match app-id="WebApp-bilibili8002"
 	 default-column-display "tabbed"
 }
-// 以浮动模式打开的软件
 window-rule {
-    // This app-id regular expression will work for both:
-    // - host Firefox (app-id is "firefox")
-    // - Flatpak Firefox (app-id is "org.mozilla.firefox")
     match app-id="com.gabm.satty"
     match app-id="media_info"
     match app-id="video2gif"
@@ -174,19 +128,21 @@ window-rule {
     match app-id="one.alynx.showmethekey"
     match app-id="io.github.shorin.proton_wrapper_configure"
     match app-id="io.github.shorin.proton_wrapper_manager"
-    // com.wordlens.app 已注释（2026-09-23）：这个应用本机没装，
-    // 配套的 Mod+F11 / Mod+Shift+T 键位也一起注掉了（见 binds.kdl）。
-    //match app-id="com.wordlens.app"
     match app-id="io.github.shorin_kiwata.NiriDisplaySettings"
     open-floating true
 }
-// 开启后不聚焦的窗口
+window-rule {
+    match app-id="fcitx" title="Fcitx5 Input Window"
+    border { off; }
+    focus-ring { off; }
+    shadow { off; }
+    geometry-corner-radius 0
+}
 window-rule {
     match app-id="QQ" title="资料卡"
     match app-id="QQ" title="天气"
     open-focused false
 }
-// steam 好友列表
 window-rule {
     match app-id="steam" title="Friends List"
     match app-id="steam" title="好友列表"
@@ -194,14 +150,12 @@ window-rule {
 
 }
 
-// waybar命令中心模块
 window-rule {
     match app-id="command-center"
 default-column-width { fixed 1000; }
     default-window-height { fixed 600; }
     open-floating true
 }
-//快速终端和笔记
 window-rule {
     match app-id="notebook"
     match app-id="quickterminal"
@@ -222,7 +176,6 @@ window-rule {
     default-window-height { fixed 700; }
 	open-floating true
 }
-    // waydroid调整
 window-rule {
     match title="gsr ui"
     match app-id="waydroid"
@@ -236,33 +189,15 @@ window-rule {
     }
 }
 
-
 window-rule {
-    // This regular expression is intentionally made as specific as possible,
-    // since this is the default config, and we want no false positives.
-    // You can get away with just app-id="wezterm" if you want.
     match app-id=r#"^org\.wezfurlong\.wezterm$"#
     default-column-width {}
 }
 /-window-rule {
-    // This app-id regular expression will work for both:
-    // - host Firefox (app-id is "firefox")
-    // - Flatpak Firefox (app-id is "org.mozilla.firefox")
     default-floating-position x=0 y=0 relative-to="bottom-right"
     open-floating true
 }
-// window-rule {
-//     // This app-id regular expression will work for both:
-//     // - host Firefox (app-id is "firefox")
-//     // - Flatpak Firefox (app-id is "org.mozilla.firefox")
 
-//     match app-id="blueman-manager" title="蓝牙设备"
-//     match app-id="org.pulseaudio.pavucontrol" title="音量控制"
-//     default-floating-position x=0 y=0 relative-to="top-right"
-//     open-floating true
-// }
-// Example: block out two password managers from screen capture.
-// (This example rule is commented out with a "/-" in front.)
 window-rule {
     match app-id=r#"^org\.keepassxc\.KeePassXC$"#
     match app-id=r#"^org\.gnome\.World\.Secrets$"#
@@ -270,18 +205,14 @@ window-rule {
     match app-id="^WebApp-GeminiAiStudio1566$"
     block-out-from "screen-capture"
 
-    // Use this instead if you want them visible on third-party screenshot tools.
-    // block-out-from "screencast"
 }
 
-// steam好友弹窗修复
 window-rule {
     match app-id="steam" title=r#"^notificationtoasts_\d+_desktop$"#
     default-floating-position x=10 y=10 relative-to="bottom-right"
     open-focused false
 }
 
-// 忽略grid（2026-09-26 换回 shorin fork 后恢复）
 window-rule {
     match app-id="steam"
     match app-id="steam" title=r#"^notificationtoasts_\d+_desktop$"#

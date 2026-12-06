@@ -109,4 +109,13 @@ if [[ -f "$gtk2_config" ]]; then
     fi
 fi
 
+# iNiR: its IconThemeService writes appearance.iconTheme back to gsettings on every
+# start, so the theme has to be saved there too or the A/B swap is undone.
+INIR_CFG="$HOME/.config/illogical-impulse/config.json"
+if [[ -f "$INIR_CFG" ]] && command -v jq >/dev/null 2>&1; then
+    tmp="$(mktemp)"
+    jq --arg t "$TARGET_THEME" '.appearance.iconTheme = $t' "$INIR_CFG" >"$tmp" 2>/dev/null \
+        && mv "$tmp" "$INIR_CFG" || rm -f "$tmp"
+fi
+
 exit 0

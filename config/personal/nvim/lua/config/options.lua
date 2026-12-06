@@ -20,6 +20,11 @@ opt.termguicolors = true      -- 开启真彩色支持，充分发挥你显卡�
 opt.laststatus = 3            -- 全局状态栏，不再为每个窗口开一个条，简洁美观
 opt.signcolumn = "yes"        -- 始终显示左侧符号列（防止代码抖动）
 
+-- neovide: 只让窗口默认背景（黑）透明，文字和单元格不受影响。0.75 对齐 kitty 的 background_opacity。
+-- 不要用 `if vim.g.neovide` 守卫：nvim 以 --embed 启动，本文件在 neovide 连上来设
+-- g:neovide 之前就跑完了，守卫会让设置永远不生效。终端 nvim 里设这个变量无害。
+vim.g.neovide_opacity = 0.75
+
 -- ==========================================
 -- 3. 编辑行为 (告别 Vim 迷惑逻辑)
 -- ==========================================

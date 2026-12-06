@@ -126,7 +126,8 @@ output_path = '~/.local/state/quickshell/user/generated/colors.json'
 # （switchwall.sh 换壁纸、matugen-update.sh 切策略/明暗），
 # 不必逐个改动上游脚本。脚本内部有主色缓存，颜色没变时立即返回，
 # 并尊重 设置 → 界面 → 配色生成 → 光标 开关。
-post_hook = 'nohup "$HOME/.config/scripts/generate_cursor_theme.py" >/dev/null 2>&1 &'
+# [2026-11-14 光标同步已关闭] 要恢复：取消下面这行注释。
+# post_hook = 'python3 "$HOME/.config/scripts/generate_cursor_theme.py" >/dev/null 2>&1'
 
 # KDE / Qt 全局配色方案。
 #
@@ -217,7 +218,7 @@ output_path = '~/.config/gtk-4.0/gtk.css'
 # 并同步 gsettings / GTK2+3+4 / Qt5+6 / fuzzel / rofi / xsettingsd。
 input_path = '~/.config/matugen/templates/gtk-folder/recolor.sh'
 output_path = '~/.local/state/quickshell/user/generated/recolor-folders.sh'
-post_hook = 'nohup bash "$HOME/.local/state/quickshell/user/generated/recolor-folders.sh" >/dev/null 2>&1 &'
+post_hook = 'bash "$HOME/.local/state/quickshell/user/generated/recolor-folders.sh" >/dev/null 2>&1'
 
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -359,12 +360,7 @@ output_path = '~/.config/mako/colors.conf'
 [templates.kitty]
 type = 'SchemeExpressive'
 input_path = '~/.config/matugen/templates/kitty/current-theme.conf'
-output_path = '~/.config/kitty/current-theme.conf'
-
-[templates.ghostty]
-type = 'SchemeExpressive'
-input_path = '~/.config/matugen/templates/ghostty-colors.conf'
-output_path = '~/.config/ghostty/ghostty-colors.conf'
+output_path = '~/.config/kitty/matugen-theme.conf'
 
 # 终端单独用 expressive 方案类型：MD3 的 tonal-spot 从单色壁纸取色时，
 # primary/secondary/tertiary 会全部落在同一色相（实测本机全是品红），
@@ -434,6 +430,7 @@ output_path = '~/.config/starship.toml'
 [templates.fastfetch]
 input_path = '~/.config/matugen/templates/fastfetch-config.jsonc'
 output_path = '~/.config/fastfetch/config.jsonc'
+post_hook = 'python3 "$HOME/.config/scripts/fastfetch-rgb-fill.py" >/dev/null 2>&1'
 
 [templates.btop]
 input_path = '~/.config/matugen/templates/btop.theme'
@@ -453,17 +450,25 @@ output_path = '~/.config/cava/config'
 [templates.fcitx5]
 input_path = '~/.config/matugen/templates/fcitx5-theme.conf'
 output_path = '~/.local/share/fcitx5/themes/Matugen/theme.conf'
-# 主题生成后让 fcitx5 重载 classicui，使新配色立即生效。
-# fcitx5-remote -r 只重载输入法列表，对主题无效；ReloadAddonConfig 才是对的。
-post_hook = 'busctl --user --auto-start=no call org.fcitx.Fcitx5 /controller org.fcitx.Fcitx.Controller1 ReloadAddonConfig s classicui >/dev/null 2>&1 || true'
 
-[templates.fcitx5-panel]
+# fcitx5 的圆角和背景全靠这两个 SVG，theme.conf 里没有对应的键。
+# 它们是静态文件、颜色写死，不跟着主题变，所以也做成模板。
+[templates.fcitx5_panel]
 input_path = '~/.config/matugen/templates/fcitx5-panel.svg'
 output_path = '~/.local/share/fcitx5/themes/Matugen/panel.svg'
 
-[templates.fcitx5-highlight]
+[templates.fcitx5_highlight]
 input_path = '~/.config/matugen/templates/fcitx5-highlight.svg'
 output_path = '~/.local/share/fcitx5/themes/Matugen/highlight.svg'
+
+# fcitx5 的经典界面在启动时把主题文件读进内存，fcitx5-remote -r 只重载
+# config，不重读 theme.conf / SVG，所以必须重启进程。用 fcitx5-remote -e
+# 让它自己退出（比 pkill 干净，会保存状态），再拉起。
+[templates.fcitx5_reload]
+input_path = '~/.config/matugen/templates/hook-anchor.txt'
+output_path = '~/.cache/matugen/fcitx5-reload.txt'
+index = 900
+post_hook = 'fcitx5-remote -e 2>/dev/null; sleep 0.3; nohup fcitx5 -d >/dev/null 2>&1 &'
 
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -536,3 +541,11 @@ input_path = '~/.config/matugen/templates/hook-anchor.txt'
 output_path = '~/.local/state/matugen/last-run.txt'
 index = 1000
 post_hook = 'bash "$HOME/.config/matugen/hooks/post_hook.sh"'
+
+# ── zsh 语法高亮配色（fish → zsh 迁移新增，2026-11-20）──────────────────────
+# fish 版对应 [templates.fish]（~/.config/fish/conf.d/matugen-colors.fish）。
+# 输出文件在 .zshrc 里于 zsh-autosuggestions / zsh-syntax-highlighting 之前
+# source；样式表在插件 source 时冻结，顺序不能反。
+[templates.zsh]
+input_path = '~/.config/matugen/templates/zsh/matugen-colors.zsh'
+output_path = '~/.config/zsh/matugen-colors.zsh'

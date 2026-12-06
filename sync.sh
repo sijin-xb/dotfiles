@@ -44,12 +44,14 @@ fi
 
 skip() { printf '跳过（%s）: %s\n' "$1" "$2" >&2; SKIPPED=$((SKIPPED + 1)); }
 
-# 在两层里定位 $HOME 相对路径的首段目录，输出源侧前缀。
+# 在两层里定位 $HOME 相对路径的首段，输出源侧前缀。
+# 首段可能是目录（~/.config/foo/...）也可能是单文件（~/.config/starship.toml），
+# 所以按「同名条目」判断，不能只看 -d。
 config_prefix() {
     local sub="$1"
     local in_desk=0 in_pers=0
-    [[ -d "$SRC/config/desktop/$sub" ]] && in_desk=1
-    [[ -d "$SRC/config/personal/$sub" ]] && in_pers=1
+    [[ -e "$SRC/config/desktop/$sub" ]] && in_desk=1
+    [[ -e "$SRC/config/personal/$sub" ]] && in_pers=1
     if (( in_desk && in_pers )); then
         printf '错误: config/desktop/%s 与 config/personal/%s 同时存在，目标不唯一\n' "$sub" "$sub" >&2
         return 1

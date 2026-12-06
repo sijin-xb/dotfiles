@@ -533,8 +533,18 @@ switch() {
     fi
 
     if ! matugen "${matugen_args[@]}" "${matugen_config_args[@]}"; then
-        report_failure "matugen" "取色渲染失败，配色未更新（壁纸已切换）"
-        return 1
+        # --source-color-index 在图中主色少于索引+1 个时失败；改用 --prefer 兜底
+        retry_args=()
+        skip_next=0
+        for a in "${matugen_args[@]}"; do
+            if [[ "$skip_next" == "1" ]]; then skip_next=0; continue; fi
+            if [[ "$a" == "--source-color-index" ]]; then skip_next=1; retry_args+=(--prefer saturation); continue; fi
+            retry_args+=("$a")
+        done
+        if ! matugen "${retry_args[@]}" "${matugen_config_args[@]}"; then
+            report_failure "matugen" "取色渲染失败，配色未更新（壁纸已切换）"
+            return 1
+        fi
     fi
 
     if [[ -n "$colors_lock_flag" ]]; then
@@ -593,7 +603,9 @@ switch() {
                 report_failure "material_colors.scss" "生成失败，Qt/Kvantum 应用会继续用上一套配色"
             fi
         else
-            report_failure "material_colors.scss" "找不到 quickshell venv（$QUICKSHELL_VENV），已跳过"
+            # Kvantum 配色由 matugen 的 [templates.kvantum*] 直接生成，
+            # 这条 SCSS 链路是冗余的；venv 不在时静默跳过，不弹通知。
+            :
         fi
     fi
 

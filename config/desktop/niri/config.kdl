@@ -9,8 +9,8 @@ environment {
     LANGUAGE "zh_CN:en"
     LANG "zh_CN.UTF-8"
     "_JAVA_AWT_WM_NONREPARENTING" "1"
-    XCURSOR_THEME "capitaine-cursors-light"
-    XCURSOR_SIZE "32"
+    XCURSOR_THEME "breeze_cursors"
+    XCURSOR_SIZE "24"
     XMODIFIERS "@im=fcitx"
     GTK_IM_MODULE "fcitx"
     QT_IM_MODULE "fcitx"
@@ -20,8 +20,8 @@ environment {
     QT_WAYLAND_DISABLE_WINDOWDECORATION "1"
     QS_ICON_THEME "WhiteSur-dark"
     GSK_RENDERER "gl"
-    EDITOR "/home/xibie/.local/bin/neovide-editor"
-    VISUAL "/home/xibie/.local/bin/neovide-editor"
+    EDITOR "/home/xibie/.local/bin/code-editor"
+    VISUAL "/home/xibie/.local/bin/code-editor"
     DMS_SCREENSHOT_DIR "/home/xibie/Pictures/Screenshots/Niri-screenshots"
 
 }
@@ -160,3 +160,5 @@ window-rule {
 }
 
 spawn-at-startup "bash" "-c" "systemctl --user import-environment XDG_MENU_PREFIX && kbuildsycoca6"
+spawn-at-startup "systemd-run --user" "hyprpolkitagent"
+include optional=true "opacity-override.kdl"

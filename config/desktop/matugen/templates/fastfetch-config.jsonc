@@ -1,4 +1,7 @@
+// Matugen + Fastfetch: rounded label rails, values outside the frame, four-color accent cycle. Inline colors use Fastfetch {#hex}/{#keys} syntax.
 {
+    "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+    "//": "样式融合自官方 examples/13（圆角窄轨 + 彩色标签 + 值在框外），信息模块与 matugen 配色沿用本机旧版：模块一个不少，另加 colors 色块行与 network 一行。标签色四色循环：primary / tertiary / secondary / inverse_primary。",
     "logo": {
         "source": "CachyOS_small",
         "type": "auto",
@@ -13,7 +16,7 @@
         }
     },
     "display": {
-        "separator": "  ",
+        "separator": " ",
         "color": {
             "title": "{{colors.on_surface.default.hex}}",
             "output": "{{colors.on_surface_variant.default.hex}}"
@@ -23,191 +26,204 @@
         "break",
         {
             "type": "custom",
-            "format": "\u001b[38;2;{{colors.primary.default.red}};{{colors.primary.default.green}};{{colors.primary.default.blue}}m┌──────────── 󰋊 Hardware 󰋊 ────────────┐",
+            "key": "╭── 󰋊 Hardware ──╮",
             "keyColor": "{{colors.primary.default.hex}}"
         },
         {
             "type": "board",
-            "key": " MB",
-            "format": "{1} {3}",
-            "keyColor": "{{colors.primary.default.hex}}"
+            "key": "│{#{{colors.primary.default.hex}}} 󰀢 board       {#keys}│",
+            "format": "{vendor} {name}",
+            "keyColor": "{{colors.on_surface.default.hex}}"
         },
         {
             "type": "cpu",
-            "key": "│ ├󰍙",
-            "format": "{1}, {3} Cores",
-            "keyColor": "{{colors.primary.default.hex}}"
+            "key": "│{#{{colors.tertiary.default.hex}}} 󰍙 cpu         {#keys}│",
+            "format": "{name} ({cores-physical}C/{cores-logical}T){?freq-max} @ {freq-max}{?}",
+            "keyColor": "{{colors.on_surface.default.hex}}"
         },
         {
             "type": "gpu",
-            "key": "│ ├󰨄",
-            "format": "{2}, {3}",
-            "keyColor": "{{colors.primary.default.hex}}"
+            "key": "│{#{{colors.secondary.default.hex}}} 󰨄 gpu         {#keys}│",
+            "format": "{vendor} {name}{?dedicated-total} · {dedicated-total}{?}",
+            "keyColor": "{{colors.on_surface.default.hex}}"
         },
         {
             "type": "memory",
-            "key": "│ ├󰍛",
-            "keyColor": "{{colors.primary.default.hex}}"
+            "key": "│{#{{colors.inverse_primary.default.hex}}} 󰍛 memory      {#keys}│",
+            "keyColor": "{{colors.on_surface.default.hex}}"
         },
         {
             "type": "swap",
-            "key": "│ ├󰓅",
-            "keyColor": "{{colors.primary.default.hex}}"
+            "key": "│{#{{colors.secondary.default.hex}}} 󰓅 swap        {#keys}│",
+            "keyColor": "{{colors.on_surface.default.hex}}"
         },
         {
             "type": "disk",
-            "key": "│ └󰋊",
-            "format": "{1} / {2} ({3})",
+            "key": "│{#{{colors.tertiary.default.hex}}} 󰉉 disk        {#keys}│",
+            "format": "{size-used} / {size-total} ({size-percentage})",
+            "keyColor": "{{colors.on_surface.default.hex}}",
+            "percent": {
+                "type": 1
+            }
+        },
+        {
+            "type": "custom",
+            "key": "╰────────────────╯",
             "keyColor": "{{colors.primary.default.hex}}"
         },
         {
             "type": "custom",
-            "format": "\u001b[38;2;{{colors.primary.default.red}};{{colors.primary.default.green}};{{colors.primary.default.blue}}m└──────────────────────────────────────┘",
-            "keyColor": "{{colors.primary.default.hex}}"
-        },
-        "break",
-        {
-            "type": "custom",
-            "format": "\u001b[38;2;{{colors.primary.default.red}};{{colors.primary.default.green}};{{colors.primary.default.blue}}m┌───────────── 󰻠 System 󰻠 ─────────────┐",
+            "key": "╭─── 󰻠 System ───╮",
             "keyColor": "{{colors.primary.default.hex}}"
         },
         {
             "type": "os",
-            "key": " OS",
+            "key": "│{#{{colors.primary.default.hex}}} 󰍇 os          {#keys}│",
             "format": "{name}",
-            "keyColor": "{{colors.primary.default.hex}}"
+            "keyColor": "{{colors.on_surface.default.hex}}"
         },
         {
             "type": "kernel",
-            "key": "│ ├󰣠",
-            "keyColor": "{{colors.primary.default.hex}}"
+            "key": "│{#{{colors.tertiary.default.hex}}} 󰣠 kernel      {#keys}│",
+            "keyColor": "{{colors.on_surface.default.hex}}"
         },
         {
             "type": "wm",
-            "key": "│ ├󰉲",
-            "keyColor": "{{colors.primary.default.hex}}"
+            "key": "│{#{{colors.secondary.default.hex}}} 󰉲 wm          {#keys}│",
+            "keyColor": "{{colors.on_surface.default.hex}}"
         },
         {
             "type": "shell",
-            "key": "│ ├󰆍",
-            "format": "{1}",
-            "keyColor": "{{colors.primary.default.hex}}"
+            "key": "│{#{{colors.inverse_primary.default.hex}}} 󰆍 shell       {#keys}│",
+            "format": "{pretty-name}",
+            "keyColor": "{{colors.on_surface.default.hex}}"
         },
         {
             "type": "packages",
-            "key": "│ ├󰏖",
-            "keyColor": "{{colors.primary.default.hex}}"
+            "key": "│{#{{colors.secondary.default.hex}}} 󰏖 pkgs        {#keys}│",
+            "keyColor": "{{colors.on_surface.default.hex}}"
         },
         {
             "type": "uptime",
-            "key": "│ └󰔚",
+            "key": "│{#{{colors.tertiary.default.hex}}} 󰔚 uptime      {#keys}│",
+            "keyColor": "{{colors.on_surface.default.hex}}"
+        },
+        {
+            "type": "localip",
+            "key": "│{#{{colors.primary.default.hex}}} 󰩟 network     {#keys}│",
+            "format": "{ipv4} ({ifname})",
+            "keyColor": "{{colors.on_surface.default.hex}}"
+        },
+        {
+            "type": "custom",
+            "key": "╰────────────────╯",
             "keyColor": "{{colors.primary.default.hex}}"
         },
         {
             "type": "custom",
-            "format": "\u001b[38;2;{{colors.primary.default.red}};{{colors.primary.default.green}};{{colors.primary.default.blue}}m└──────────────────────────────────────┘",
-            "keyColor": "{{colors.primary.default.hex}}"
-        },
-        "break",
-        {
-            "type": "custom",
-            "format": "\u001b[38;2;{{colors.primary.default.red}};{{colors.primary.default.green}};{{colors.primary.default.blue}}m┌───────────── 󰔎 Theme 󰔎 ──────────────┐",
+            "key": "╭──── 󰔎 Theme ───╮",
             "keyColor": "{{colors.primary.default.hex}}"
         },
         {
             "type": "theme",
-            "key": " GTK",
-            "format": "{2}",
-            "keyColor": "{{colors.primary.default.hex}}"
+            "key": "│{#{{colors.primary.default.hex}}} 󰉹 gtk         {#keys}│",
+            "format": "{theme2}",
+            "keyColor": "{{colors.on_surface.default.hex}}"
         },
         {
             "type": "icons",
-            "key": "│ ├󰀻",
-            "format": "{2}",
-            "keyColor": "{{colors.primary.default.hex}}"
+            "key": "│{#{{colors.tertiary.default.hex}}} 󰀻 icons       {#keys}│",
+            "format": "{icons2}",
+            "keyColor": "{{colors.on_surface.default.hex}}"
         },
         {
             "type": "font",
-            "key": "│ ├󰛖",
-            "format": "{2}",
-            "keyColor": "{{colors.primary.default.hex}}"
+            "key": "│{#{{colors.secondary.default.hex}}} 󰛖 font        {#keys}│",
+            "format": "{font2}",
+            "keyColor": "{{colors.on_surface.default.hex}}"
         },
         {
             "type": "cursor",
-            "key": "│ └󰇀",
+            "key": "│{#{{colors.inverse_primary.default.hex}}} 󰇀 cursor      {#keys}│",
             "format": "{theme} ({size}px)",
+            "keyColor": "{{colors.on_surface.default.hex}}"
+        },
+        {
+            "type": "custom",
+            "key": "╰────────────────╯",
             "keyColor": "{{colors.primary.default.hex}}"
         },
         {
             "type": "custom",
-            "format": "\u001b[38;2;{{colors.primary.default.red}};{{colors.primary.default.green}};{{colors.primary.default.blue}}m└──────────────────────────────────────┘",
-            "keyColor": "{{colors.primary.default.hex}}"
-        },
-        "break",
-        {
-            "type": "custom",
-            "format": "\u001b[38;2;{{colors.primary.default.red}};{{colors.primary.default.green}};{{colors.primary.default.blue}}m┌──────────── 󰚭 Session 󰚭 ─────────────┐",
+            "key": "╭── 󰚭 Session ───╮",
             "keyColor": "{{colors.primary.default.hex}}"
         },
         {
             "type": "datetime",
-            "key": " Now",
+            "key": "│{#{{colors.primary.default.hex}}} 󰅐 now         {#keys}│",
             "format": "{year}-{month-pretty}-{day-pretty} {hour-pretty}:{minute-pretty}",
-            "keyColor": "{{colors.primary.default.hex}}"
+            "keyColor": "{{colors.on_surface.default.hex}}"
         },
         {
             "type": "command",
-            "key": "│ ├ OS Age",
-            "text": "echo $(( ($(date +%s) - $(stat -c %W /)) / 86400 )) days",
-            "keyColor": "{{colors.primary.default.hex}}"
+            "key": "│{#{{colors.tertiary.default.hex}}} 󰃭 age         {#keys}│",
+            "text": "birth=$(stat -c %W / 2>/dev/null); case \"$birth\" in ''|0|*[!0-9]*) printf 'unknown' ;; *) printf '%s days' \"$(( ($(date +%s) - birth) / 86400 ))\" ;; esac",
+            "keyColor": "{{colors.on_surface.default.hex}}"
         },
         {
             "type": "loadavg",
-            "key": "│ ├󰓅",
-            "format": "{1} {2} {3}",
-            "keyColor": "{{colors.primary.default.hex}}"
+            "key": "│{#{{colors.secondary.default.hex}}} 󰓅 load        {#keys}│",
+            "format": "{loadavg1} {loadavg2} {loadavg3}",
+            "keyColor": "{{colors.on_surface.default.hex}}"
         },
         {
             "type": "processes",
-            "key": "│ └󰒣",
-            "format": "{1} procs, {2} threads",
-            "keyColor": "{{colors.primary.default.hex}}"
+            "key": "│{#{{colors.inverse_primary.default.hex}}} 󰒣 procs       {#keys}│",
+            "format": "{result} procs, {threads} threads",
+            "keyColor": "{{colors.on_surface.default.hex}}"
+        },
+        {
+            "type": "colors",
+            "key": "│{#{{colors.primary.default.hex}}}  colors       {#keys}│",
+            "symbol": "circle",
+            "keyColor": "{{colors.on_surface.default.hex}}"
         },
         {
             "type": "custom",
-            "format": "\u001b[38;2;{{colors.primary.default.red}};{{colors.primary.default.green}};{{colors.primary.default.blue}}m└──────────────────────────────────────┘",
+            "key": "╰────────────────╯",
             "keyColor": "{{colors.primary.default.hex}}"
         },
-        "break",
         {
             "type": "command",
             "key": " ",
-            "text": "busctl --user list --no-pager 2>/dev/null | grep -qF org.mpris.MediaPlayer2. || exit 0; printf '\u001b[38;2;{{colors.primary.default.red}};{{colors.primary.default.green}};{{colors.primary.default.blue}}m┌───────────── 󰎆 Music 󰎆 ──────────────┐\\n'",
-            "keyColor": "{{colors.primary.default.hex}}"
+            "text": "if busctl --user list --no-pager 2>/dev/null | grep -qF org.mpris.MediaPlayer2.; then printf '╭──── 󰎆 Music ───╮\\n'; fi",
+            "keyColor": "{{colors.primary.default.hex}}",
+            "outputColor": "{{colors.primary.default.hex}}"
         },
         {
             "type": "media",
-            "key": " 󰎆 Now",
+            "key": "│{#{{colors.primary.default.hex}}} 󰎆 track       {#keys}│",
             "format": "{title} — {artist}",
-            "keyColor": "{{colors.primary.default.hex}}"
+            "keyColor": "{{colors.on_surface.default.hex}}"
         },
         {
             "type": "media",
-            "key": "│ ├󰎅",
+            "key": "│{#{{colors.tertiary.default.hex}}} 󰎅 album       {#keys}│",
             "format": "{album}",
-            "keyColor": "{{colors.primary.default.hex}}"
+            "keyColor": "{{colors.on_surface.default.hex}}"
         },
         {
             "type": "media",
-            "key": "│ └󰎄",
-            "format": "{player-name} [{status}]",
-            "keyColor": "{{colors.primary.default.hex}}"
+            "key": "│{#{{colors.secondary.default.hex}}} 󰎄 player      {#keys}│",
+            "format": "{player-name} [{status}]{?progress} · {progress}{?}",
+            "keyColor": "{{colors.on_surface.default.hex}}"
         },
         {
             "type": "command",
             "key": " ",
-            "text": "busctl --user list --no-pager 2>/dev/null | grep -qF org.mpris.MediaPlayer2. || exit 0; printf '\u001b[38;2;{{colors.primary.default.red}};{{colors.primary.default.green}};{{colors.primary.default.blue}}m└──────────────────────────────────────┘\\n'",
-            "keyColor": "{{colors.primary.default.hex}}"
+            "text": "if busctl --user list --no-pager 2>/dev/null | grep -qF org.mpris.MediaPlayer2.; then printf '╰────────────────╯\\n'; fi",
+            "keyColor": "{{colors.primary.default.hex}}",
+            "outputColor": "{{colors.primary.default.hex}}"
         },
         "break"
     ]

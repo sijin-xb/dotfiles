@@ -46,9 +46,10 @@ case "$side" in
         rm -f "$HOME/.cache/quickshell/mpvpaper"/mpvpaper-*.sock 2>/dev/null || true
         ;;
     hyprland)
-        # ── 清 niri / DMS 栈 ─────────────────────────────────────
-        # 正常情况下 niri 退出时 dms run / danklinux qs 会随之结束；这里
-        # 只兜底处理跨会话残留（KillUserProcesses=no 的漏网之鱼）。
+        # ── 清 niri / noctalia 栈 ────────────────────────────────
+        # 正常情况下 niri 退出时 noctalia 会随之结束；这里只兜底处理
+        # 跨会话残留（KillUserProcesses=no 的漏网之鱼）。
+        pkill -f '^noctalia' 2>/dev/null || true
         pkill -f '^dms run' 2>/dev/null || true
         pkill -f 'danklinux-shell' 2>/dev/null || true
         pkill -f 'input-ipc-server=.*dms-mpvpaper' 2>/dev/null || true

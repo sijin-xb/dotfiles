@@ -4,11 +4,11 @@ Name=默认
 # Layout
 Default Layout=us
 # Default Input Method
-DefaultIM=rime
+DefaultIM=wetypex
 
 [Groups/0/Items/0]
 # Name
-Name=rime
+Name=wetypex
 # Layout
 # Layout=
 

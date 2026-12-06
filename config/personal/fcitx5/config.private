@@ -13,10 +13,6 @@
 # ModifierOnlyKeyTimeout=250
 
 [Hotkey/TriggerKeys]
-# 2026-10-09：原来是 Shift_L，与 rime 的 ascii_composer/switch_key/Shift_L
-# 冲突 —— Shift 被 fcitx5 截去当全局开关，激活时用的又是 profile 的默认输入法
-# （旧值是 keyboard-us），所以切出来一直是 abc。现把 Shift 让给 rime 自己切中/英，
-# fcitx5 整体的开/关改用 Ctrl+Space。
 0=Control+space
 
 # [Hotkey/ActivateKeys]
@@ -84,21 +80,4 @@
 # ShowPreeditForPassword=False
 # 保存用户数据的时间间隔（以分钟为单位）
 # AutoSavePeriod=30
-
-[Behavior]
-# 2026-10-02 显式打开这两项，解决「每开一个新窗口输入法都是中文」。
-#
-# 成因：Wayland 下客户端窗口是异步创建的，fcitx5 的输入状态会在窗口之间被动
-# 继承 —— 在浏览器里处于中文时，新开的窗口也继承中文。默认值
-# ShareInputState=No 并不阻止这种继承。
-#
-# ShareInputState=Program 让状态按「程序」隔离：浏览器保持中文、终端保持英文，
-# 互不污染。这是 omarchy + rime-ice 场景下验证过的取值。
-ShareInputState=Program
-
-# 新程序启动时输入法处于「未激活」状态，按键直接交给 XKB —— 也就是纯英文。
-# 2026-10-09：profile 的 DefaultIM 已从 keyboard-us 改成 rime，所以一旦「激活」
-# 得到的就是 rime（中文），不再是那个显示 abc 的英文输入法。
-# 需要输入法时按 Ctrl+Space 激活；激活后 Shift 由 rime 自己切中/英。
-ActiveByDefault=False
 

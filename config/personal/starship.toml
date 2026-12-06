@@ -1,120 +1,182 @@
-# Don't print a new line at the start of the prompt
-add_newline = false
-right_format = """$time"""
-# Pipes ╰─ ╭─
-# Powerline symbols                                     
-# Wedges 🭧🭒 🭣🭧🭓
-# Random noise 🬖🬥🬔🬗
-# Cool stuff 󰜥   
-
-# format = """
-# $directory $fill $git_branch $cmd_duration
-#  $character"""
+"$schema" = 'https://starship.rs/config-schema.json'
 format = """
-$cmd_duration$directory$git_branch$git_status$python$nodejs$rust
-  $character"""
+[](color_orange)\
+$os\
+$username\
+[](bg:color_yellow fg:color_orange)\
+$directory\
+[](fg:color_yellow bg:color_aqua)\
+$git_branch\
+$git_status\
+[](fg:color_aqua bg:color_blue)\
+$c\
+$cpp\
+$rust\
+$golang\
+$nodejs\
+$php\
+$java\
+$kotlin\
+$haskell\
+$python\
+[](fg:color_blue bg:color_bg3)\
+$docker_context\
+$conda\
+$pixi\
+[](fg:color_bg3 bg:color_bg1)\
+$time\
+[ ](fg:color_bg1)\
+$line_break$character"""
+palette = 'colors'
 
-# Replace the "❯" symbol in the prompt with "➜"
-[character]                            # The name of the module we are configuring is "character"
-success_symbol = "[ ](bold fg:#ffb1c1)"
-error_symbol = "[ ](bold fg:#ffb4ab)"
+[palettes.colors]
+mustard = '#af8700'
+color_orange = '#ffb59e'
+color_fg0 = '#411002'
+color_fg1 = '#fff2ee'
+color_purple = '#ffffff'
+color_bg3 = '#e7bdb1'
+color_green = '#411002'
+color_bg1 = '#8f6c62'
+color_blue = '#80402b'
+color_red = '#ffb59e'
+color_aqua = '#ffffff'
+color_yellow = '#d7c68d'
 
-# Disable the package module, hiding it from the prompt completely
-[package]
-disabled = true
+[os]
+disabled = false
+style = "bg:color_orange fg:color_fg0"
+
+[os.symbols]
+Windows = "󰍲"
+Ubuntu = "󰕈"
+SUSE = ""
+Raspbian = "󰐿"
+Mint = "󰣭"
+Macos = "󰀵"
+Manjaro = ""
+Linux = "󰌽"
+Gentoo = "󰣨"
+Fedora = "󰣛"
+Alpine = ""
+Amazon = ""
+Android = ""
+Arch = "󰣇"
+Artix = "󰣇"
+CachyOS = "󰣇"
+EndeavourOS = ""
+CentOS = ""
+Debian = "󰣚"
+Redhat = "󱄛"
+RedHatEnterprise = "󱄛"
+Pop = ""
+
+[username]
+show_always = true
+style_user = "bg:color_orange fg:color_fg0"
+style_root = "bg:color_orange fg:color_fg0"
+format = '[ $user ]($style)'
+
+[directory]
+style = "fg:color_fg0 bg:color_yellow"
+format = "[ $path ]($style)"
+truncation_length = 3
+truncation_symbol = "…/"
+
+[directory.substitutions]
+"Documents" = "󰈙 "
+"Downloads" = " "
+"Music" = "󰝚 "
+"Pictures" = " "
+"Developer" = "󰲋 "
 
 [git_branch]
-style = "bg:#ffb1c1"
-symbol = "󰘬"
-truncation_length = 12
-truncation_symbol = ""
-format = " [](bold fg:#ffb1c1)[$symbol $branch(:$remote_branch)](fg:#410d1e bg:#ffb1c1)[ ](bold fg:#ffb1c1)"
+symbol = ""
+style = "bg:color_aqua"
+format = '[[ $symbol $branch ](fg:color_fg0 bg:color_aqua)]($style)'
 
-[git_commit]
-commit_hash_length = 4
-tag_symbol = " "
-
-[git_state]
-format = '[\($state( $progress_current of $progress_total)\)]($style) '
-cherry_pick = "[🍒 PICKING](bold fg:#ffb4ab)"
-
-# 不带端符：format 里的字符是写死的，加了端符会在干净仓库留一个空胶囊。
-# 状态值自带尾随空格，靠它和前面的 branch 胶囊拉开间距。
 [git_status]
-format = '([](fg:#ffb1c1)[$all_status$ahead_behind]($style)[](fg:#ffb1c1))'
-style = "fg:#410d1e bg:#ffb1c1"
-conflicted = "🏳 "
-ahead = "🏎💨 "
-behind = "😰 "
-diverged = "😵 "
-untracked = "🤷 ‍"
-stashed = "📦 "
-modified = "📝 "
-staged = '[++\($count\)](fg:#410d1e) '
-renamed = "✍️ "
-deleted = "🗑 "
+style = "bg:color_aqua"
+format = '[[($all_status$ahead_behind )](fg:color_fg0 bg:color_aqua)]($style)'
 
-[hostname]
-ssh_only = false
-format =  "[•$hostname](bg:#ffb1c1 bold fg:#410d1e)[](bold fg:#ffb1c1)"
-trim_at = ".companyname.com"
+[nodejs]
+symbol = ""
+style = "bg:color_blue"
+format = '[[ $symbol( $version) ](fg:color_fg0 bg:color_blue)]($style)'
+
+[c]
+symbol = " "
+style = "bg:color_blue"
+format = '[[ $symbol( $version) ](fg:color_fg0 bg:color_blue)]($style)'
+
+[cpp]
+symbol = " "
+style = "bg:color_blue"
+format = '[[ $symbol( $version) ](fg:color_fg0 bg:color_blue)]($style)'
+
+[rust]
+symbol = ""
+style = "bg:color_blue"
+format = '[[ $symbol( $version) ](fg:color_fg0 bg:color_blue)]($style)'
+
+[golang]
+symbol = ""
+style = "bg:color_blue"
+format = '[[ $symbol( $version) ](fg:color_fg0 bg:color_blue)]($style)'
+
+[php]
+symbol = ""
+style = "bg:color_blue"
+format = '[[ $symbol( $version) ](fg:color_fg0 bg:color_blue)]($style)'
+
+[java]
+symbol = ""
+style = "bg:color_blue"
+format = '[[ $symbol( $version) ](fg:color_fg0 bg:color_blue)]($style)'
+
+[kotlin]
+symbol = ""
+style = "bg:color_blue"
+format = '[[ $symbol( $version) ](fg:color_fg1 bg:color_blue)]($style)'
+
+[haskell]
+symbol = ""
+style = "bg:color_blue"
+format = '[[ $symbol( $version) ](fg:color_fg0 bg:color_blue)]($style)'
+
+[python]
+symbol = ""
+style = "bg:color_blue"
+format = '[[ $symbol( $version) ](fg:color_fg0 bg:color_blue)]($style)'
+
+[docker_context]
+symbol = ""
+style = "bg:color_bg3"
+format = '[[ $symbol( $context) ](fg:#83a598 bg:color_bg3)]($style)'
+
+[conda]
+style = "bg:color_bg3"
+format = '[[ $symbol( $environment) ](fg:#83a598 bg:color_bg3)]($style)'
+
+[pixi]
+style = "bg:color_bg3"
+format = '[[ $symbol( $version)( $environment) ](fg:color_fg0 bg:color_bg3)]($style)'
+
+[time]
 disabled = false
+time_format = "%R"
+style = "bg:color_bg1"
+format = '[[  $time ](fg:color_fg1 bg:color_bg1)]($style)'
 
 [line_break]
 disabled = false
 
-[memory_usage]
-disabled = true
-threshold = -1
-symbol = " "
-style = "bold fg:#ffb1c1"
-
-[time]
+[character]
 disabled = false
-format = '[](bold fg:#ffb1c1)[󰥔 $time](bg:#ffb1c1 fg:#410d1e)[](bold fg:#ffb1c1)'
-time_format = "%R"
+success_symbol = '[](bold fg:color_green)'
+error_symbol = '[](bold fg:color_red)'
+vimcmd_symbol = '[](bold fg:color_green)'
+vimcmd_replace_one_symbol = '[](bold fg:color_purple)'
+vimcmd_replace_symbol = '[](bold fg:color_purple)'
+vimcmd_visual_symbol = '[](bold fg:color_yellow)'
 
-[username]
-style_user = "bold bg:#ffb1c1 fg:#410d1e"
-style_root = "red bold"
-format = "[](bold fg:#ffb1c1)[$user]($style)"
-disabled = false
-show_always = true
-
-[directory]
-home_symbol = " "
-read_only = "  "
-style = "bg:#ffb1c1 fg:#410d1e"
-truncation_length = 2
-truncation_symbol = ".../"
-format = '[](bold fg:#ffb1c1)[󰉋 → $path]($style)[](bold fg:#ffb1c1)'
-
-
-[directory.substitutions]
-"Desktop" = "  "
-"Documents" = "  "
-"Downloads" = "  "
-"Music" = " 󰎈 "
-"Pictures" = "  "
-"Videos" = "  "
-"GitHub" = " 󰊤 "
-
-[cmd_duration]
-min_time = 2000
-format = '[](bold fg:#ffb1c1)[󰪢 $duration](bold bg:#ffb1c1 fg:#410d1e)[](bold fg:#ffb1c1)'
-
-# starship 默认用 emoji（🐍🦀），和 Nerd Font 风格不搭，换成 glyph
-[python]
-symbol = "󰌠 "
-style = "bg:#ffb1c1 fg:#410d1e"
-format = '[](bold fg:#ffb1c1)[$symbol$version]($style)[](bold fg:#ffb1c1)'
-
-[nodejs]
-symbol = "󰎙 "
-style = "bg:#ffb1c1 fg:#410d1e"
-format = '[](bold fg:#ffb1c1)[$symbol$version]($style)[](bold fg:#ffb1c1)'
-
-[rust]
-symbol = "󱘗 "
-style = "bg:#ffb1c1 fg:#410d1e"
-format = '[](bold fg:#ffb1c1)[$symbol$version]($style)[](bold fg:#ffb1c1)'

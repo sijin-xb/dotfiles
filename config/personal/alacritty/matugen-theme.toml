@@ -1,41 +1,53 @@
+# =============================================================================
+#  alacritty 配色 —— matugen 生成，不要手改
+#  模板：~/.config/matugen/templates/alacritty/matugen-theme.toml
+#
+#  角色选择规则与 kitty 模板一致（那边有完整说明与实测数据）：
+#  · 暗色方案下不可用 *_container / surface_container_lowest / outline_variant
+#    —— 它们是 tone 10–30 的暗色，当 ANSI 文字色对比度只有 1.0–2.0。
+#    旧版本这里 yellow=tertiary_container、cyan=secondary_container、
+#    black=surface_container_lowest，三个槽位都不可读。
+#  · bright 行用 `| lighten: 8.0` 从 normal 行提亮，保证 bold 有区分。
+#  ── 光标与 colorN 的取值（2026-10-06 调整）─────────────────────────────
+#  · cursor 用 on_surface（中性近白），**不用** primary：光标是每时每刻都在
+#    闪的元素，绑主题强调色会让整个终端被那一个色相牵着走（实测被吐槽
+#    「指针居然是蓝色的」）。要改回强调色就把下面这行的角色换回 primary。
+#  · color0 用 outline（tone 60，实测对比度 ≈7）而不是 on_surface_variant
+#    （tone 80，≈10.9）：ANSI black 就是「暗灰」语义，塞亮色会让 16 色只剩
+#    一层明度（1-7 全挤在 10.9，跟 white 的 14.3 几乎平齐）；outline 既过
+#    AA 4.5 又保住了「黑」的层次。color8（bright black）相应退到
+#    on_surface_variant，于是 0 < 8 < 7 < 15 的明度阶梯成立。
+
+# =============================================================================
+
 [colors.primary]
-background = '#131314'
-foreground = '#e4e2e3'
+background = '#1b110b'
+foreground = '#f4ded3'
 
 [colors.cursor]
-text   = '#131314'
-cursor = '#bdc7d9'
+text = '#1b110b'
+cursor = '#fff2ec'
 
 [colors.selection]
-text       = '#e4e2e3'
-background = '#bdc7d940'
+text = '#ffffff'
+background = '#6171b1'
 
 [colors.normal]
-black   = '#2a2a2b'
-red     = '#ffb4ab'
-green   = '#bdc7d9'
-yellow  = '#d6c0d3'
-blue    = '#bdc7d9'
-magenta = '#d6c0d3'
-cyan    = '#c4c6ce'
-white   = '#c5c6cc'
+black = '#b59a8b'
+red = '#ffb4ab'
+green = '#9ed3a9'
+yellow = '#bbcd9e'
+blue = '#b7c4ff'
+magenta = '#b9efc4'
+cyan = '#dde1ff'
+white = '#f4ded3'
 
 [colors.bright]
-black   = '#8f9096'
-red     = '#ffdad6'
-green   = '#d9e3f6'
-yellow  = '#f3dcf0'
-blue    = '#555f6f'
-magenta = '#715f70'
-cyan    = '#e0e2ea'
-white   = '#e4e2e3'
-
-[colors.dim]
-black   = '#131314'
-red     = '#93000a'
-green   = '#5b6575'
-yellow  = '#715f70'
-blue    = '#464950'
-magenta = '#715f70'
-cyan    = '#464950'
-white   = '#44474c'
+black = '#dec1b1'
+red = '#ffffff'
+green = '#ffffff'
+yellow = '#d7e9b9'
+blue = '#dde1ff'
+magenta = '#ffffff'
+cyan = '#dde1ff'
+white = '#ffffff'

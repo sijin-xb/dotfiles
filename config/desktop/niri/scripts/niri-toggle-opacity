@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+
+set -uo pipefail
+
+FRAGMENT="$HOME/.config/niri/opacity-override.kdl"
+
+reload() {
+    niri msg action load-config-file >/dev/null 2>&1
+}
+
+case "${1:-toggle}" in
+on)
+    printf 'window-rule {\n    opacity 1.0\n}\n' >"$FRAGMENT"
+    reload
+    ;;
+off)
+    rm -f "$FRAGMENT"
+    reload
+    ;;
+toggle)
+    if [[ -e $FRAGMENT ]]; then
+        rm -f "$FRAGMENT"
+    else
+        printf 'window-rule {\n    opacity 1.0\n}\n' >"$FRAGMENT"
+    fi
+    reload
+    ;;
+*)
+    printf 'usage: %s [toggle|on|off]\n' "${0##*/}" >&2
+    exit 2
+    ;;
+esac
