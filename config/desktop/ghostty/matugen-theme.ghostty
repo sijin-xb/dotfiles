@@ -1,0 +1,38 @@
+# =============================================================================
+#  Ghostty 配色 —— matugen 生成，不要手改
+#  模板：~/.config/matugen/templates/ghostty/ghostty-colors.conf
+#
+#  角色映射与 ~/.config/matugen/templates/kitty/current-theme.conf 逐项一致，
+#  所以同一个壁纸渲染出的 kitty / Ghostty 配色完全相同。改角色前先读那份
+#  模板顶部的硬约束注释（tone 低的角色不能当 ANSI 文字色）。
+#
+#  配套：config.toml 里本模板挂 type = 'SchemeExpressive'，与 kitty 相同。
+# =============================================================================
+
+foreground = #f4ded3
+# 与 kitty 一致用 surface_container：background 是 MD3 的 surface_dim，太黑
+background = #2e221b
+cursor-color = #fff2ec
+cursor-text = #2e221b
+selection-foreground = #ffffff
+selection-background = #6171b1
+
+# 普通色（tone 80–90）
+palette = 0=#b59a8b
+palette = 1=#ffb4ab
+palette = 2=#9ed3a9
+palette = 3=#bbcd9e
+palette = 4=#b7c4ff
+palette = 5=#b9efc4
+palette = 6=#dde1ff
+palette = 7=#f4ded3
+
+# 亮色
+palette = 8=#dec1b1
+palette = 9=#ffffff
+palette = 10=#ffffff
+palette = 11=#d7e9b9
+palette = 12=#dde1ff
+palette = 13=#ffffff
+palette = 14=#dde1ff
+palette = 15=#ffffff

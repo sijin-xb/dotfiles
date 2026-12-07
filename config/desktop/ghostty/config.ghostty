@@ -1,0 +1,60 @@
+# =============================================================================
+#  Ghostty 配置 —— 按 ~/.config/kitty/kitty.conf 逐项对齐
+#  配色由 matugen 生成（matugen-theme.ghostty），本文件只管行为。
+# =============================================================================
+
+# ── 字体 ────────────────────────────────────────────────────────────────────
+font-family = Maple Mono NF CN
+font-size = 11
+# 中文字形回退，等价于 kitty 的 symbol_map
+font-codepoint-map = U+4E00-U+9FFF,U+3400-U+4DBF,U+3000-U+303F,U+FF00-U+FFEF,U+2000-U+206F=HarmonyOS Sans SC
+
+# ── 窗口 ────────────────────────────────────────────────────────────────────
+window-decoration = none
+window-padding-x = 10
+window-padding-y = 10
+window-theme = ghostty
+gtk-single-instance = false
+
+# ── 透明度 ──────────────────────────────────────────────────────────────────
+# 对应 kitty 的 background_opacity 0.6。
+# 注意：GTK4 的 window 背景不透明会盖住这里 —— ~/.config/gtk-4.0/gtk.css
+# 里已去掉 window 的 background 规则，别再加回去。
+background-opacity = 0.6
+background-opacity-cells = false
+# niri 的 blur.kdl 已经给窗口加了 background-effect，这里保持关闭避免叠两层
+background-blur = false
+
+# ── 光标 ────────────────────────────────────────────────────────────────────
+cursor-style = block
+cursor-style-blink = false
+cursor-opacity = 1
+
+# ── Shell ───────────────────────────────────────────────────────────────────
+command = zsh
+shell-integration = detect
+
+# ── 滚动 ────────────────────────────────────────────────────────────────────
+# kitty: wheel_scroll_multiplier 10.0 / wheel_scroll_min_lines 3
+mouse-scroll-multiplier = precision:10,discrete:10
+
+# ── 选择 / 剪贴板 ───────────────────────────────────────────────────────────
+copy-on-select = none
+mouse-hide-while-typing = false
+confirm-close-surface = false
+
+# ── 快捷键（对齐 kitty 的 map）──────────────────────────────────────────────
+# kitty: map ctrl+c copy_or_interrupt —— 有选中就复制，否则发中断
+keybind = performable:ctrl+c=copy_to_clipboard
+keybind = ctrl+f=start_search
+keybind = page_up=scroll_page_up
+keybind = page_down=scroll_page_down
+keybind = ctrl+plus=increase_font_size:1
+keybind = ctrl+minus=decrease_font_size:1
+keybind = ctrl+0=reset_font_size
+keybind = ctrl+kp_add=increase_font_size:1
+keybind = ctrl+kp_subtract=decrease_font_size:1
+keybind = ctrl+kp_0=reset_font_size
+
+# ── 配色（必须放在最后：config-file 之后加载，覆盖上面的值）─────────────────
+config-file = matugen-theme.ghostty

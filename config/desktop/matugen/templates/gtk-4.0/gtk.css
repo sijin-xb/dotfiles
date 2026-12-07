@@ -135,9 +135,10 @@
   caret-color: @accent_color;
 }
 
-window {
-  background: @window_bg_color;
-}
+/* window 背景交给各应用自己绘制：
+   libadwaita 应用由 .background 上色（见 adwaita 内置样式），
+   终端（Ghostty 等）则透出自身 alpha，实现窗口透明。 */
+
 
 .text-button {
   border-radius: 999px;

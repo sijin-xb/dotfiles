@@ -370,11 +370,17 @@ output_path = '~/.config/kitty/matugen-theme.conf'
 # 桌面其余部分仍用全局默认类型，所以观感不会被带跑。
 # ⚠ per-template type 实测有效（模板拿到 #75d4e7，全局仍是 #efb4e8）。
 
+[templates.ghostty]
+type = 'SchemeExpressive'
+input_path = '~/.config/matugen/templates/ghostty/ghostty-colors.conf'
+output_path = '~/.config/ghostty/matugen-theme.ghostty'
+
+# 与 kitty 同一个 SchemeExpressive，角色映射也逐项对齐，两个终端同色。
+
 [templates.alacritty]
 type = 'SchemeExpressive'
 input_path = '~/.config/matugen/templates/alacritty/matugen-theme.toml'
 output_path = '~/.config/alacritty/matugen-theme.toml'
-
 # 终端单独用 expressive 方案类型：MD3 的 tonal-spot 从单色壁纸取色时，
 # primary/secondary/tertiary 会全部落在同一色相（实测本机全是品红），
 # 于是 8 个 ANSI 槽位的色相只有 2 个桶、平均饱和 0.15 —— 这就是「颜色不鲜艳、
