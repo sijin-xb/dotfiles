@@ -106,6 +106,8 @@ spawn-at-startup "fcitx5" "-d"
 spawn-sh-at-startup "while ! fcitx5-remote --check >/dev/null 2>&1; do sleep 0.1; done; fcitx5-remote -o; fcitx5-remote -s rime; dbus-update-activation-environment --systemd XMODIFIERS GTK_IM_MODULE QT_IM_MODULE QT_IM_MODULES LANG LANGUAGE"
 spawn-at-startup "wl-paste" "--watch" "cliphist" "store"
 spawn-sh-at-startup "mkdir -p \"$HOME/Pictures/Screenshots/Niri-screenshots\""
+// 清掉指向已消失文件的壁纸路径，否则 DMS 启动时 matugen 取源色失败
+spawn-sh-at-startup "$HOME/.config/scripts/dms-wallpaper-guard.sh"
 spawn-at-startup "dms" "run"
 spawn-sh-at-startup "while [ ! -S /tmp/.X11-unix/X0 ]; do sleep 0.2; done; exec xsettingsd"
 spawn-at-startup "niriusd"
